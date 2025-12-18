@@ -1,0 +1,97 @@
+    /* ---------------------------------------
+    ##### - PLACE YOUR CUSTOM CSS HERE - #####
+    --------------------------------------- */
+    .arranghead {
+        display: flex;
+        flex-direction: column;
+        border: 3ps solid red;
+    }
+
+    .col-12 {
+
+        width: 100vw;
+    }
+
+    .signup-btn {
+        width: 10vw;
+    }
+
+    .heading-nav {
+        background: rgba(0, 0, 0, 0.841);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(17.9px);
+        border: 1px solid rgba(0, 0, 0, 0.97); 
+        height: 8vh;
+        width: 100%;
+        display: flex;
+        justify-content: flex-end; /* Changed from 'end' to 'flex-end' */
+        align-items: center;
+    }
+    
+    .heading-nav a{
+        color: rgb(174, 173, 173);
+    }
+    .heading-nav a:hover{
+        color: rgb(226, 224, 91);
+    }
+
+    .heading-nav ul {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .heading-nav ul li {
+        margin-left: 20px;
+    }
+
+    #roleradio {
+        font-size: 12px;
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+    }
+
+    #role {
+        margin-left: 175px;
+    }
+
+    .loginbox {
+        box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+        height: 50vh;
+        width: 45vw;
+        border-radius: 15px;
+    }
+
+    .inputcenter {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .selsignbox,.cussignbox{
+        box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+        border-radius: 15px;
+        height: 113vh;
+    }
+    .cussignbox,.selsignbox{
+        height: 145vh;
+    }
+
+    .selsignbox form {
+        margin-top: 10px;
+    }
+
+    .signbtn {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        width: 40vw;
+        margin-left: 40px;
+    }
+    .flex-grow-1 {
+        flex-grow: 1;
+    }
+    .maininpro{
+        display: flex;
+    }
+    
