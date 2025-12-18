@@ -52,12 +52,7 @@ if (!isset($_SESSION['username'])) {
                     </div>
                     <div class="col-lg-6 col-md-6">
                         <div class="header__top__right">
-                            <div class="header__top__right__social">
-                                <a href="#"><i class="fa fa-facebook"></i></a>
-                                <a href="#"><i class="fa fa-twitter"></i></a>
-                                <a href="#"><i class="fa fa-linkedin"></i></a>
-                                <a href="#"><i class="fa fa-pinterest-p"></i></a>
-                            </div>
+                            
                             
                             <?php
 
@@ -113,8 +108,8 @@ if (!isset($_SESSION['username'])) {
                             <li class="active"><a href="./index.php">Home</a></li>
                             <li><a href="./index.php">Shop</a></li>
                             
-                            <li><a href="./blog.html">Blog</a></li>
-                            <li><a href="./contact.html">Contact</a></li>
+                            <li><a href="./index.php">Blog</a></li>
+                            <li><a href="./index.php">Contact</a></li>
                         </ul>
                     </nav>
                 </div>
@@ -127,7 +122,7 @@ if (!isset($_SESSION['username'])) {
                     <div class="header__cart">
                         <ul>
                             
-                            <li><a href="cart.php"><i class="fa fa-shopping-bag"></i> <span>3</span></a></li>
+                            <li><a href="cart.php"><i class="fa fa-shopping-bag"></i> <span></span></a></li>
                             <li><a href="invoice.php"><i class="fa fa-history"></i> <span>Order History</span></a></li>
 
                         </ul>

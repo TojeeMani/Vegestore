@@ -23,10 +23,12 @@ if(isset($_GET['payment_id'])) {
     
     // Assuming you have stored the user's ID in a session variable
     if(isset($useid)) {
+       
         // Delete items from tb_cart for the user
         $query = "INSERT INTO tbl_invo (Date, prod_id, u_id, qty, cart_id, username)
-        SELECT CURRENT_DATE, c.prod_id, c.u_id, c.qty, c.cart_id, '$username'
-        FROM tbl_cart c";
+          SELECT NOW(), c.prod_id, c.u_id, c.qty, c.cart_id, '$username'
+          FROM tbl_cart c";
+
 
 if ($con->query($query) === true) {
   
@@ -38,19 +40,61 @@ if ($con->query($query) === true) {
 
 
 
-        $delete_query = "DELETE FROM tbl_cart WHERE u_id = $useid";
-        $result = $con->query($delete_query);
-        
-        if($result) {
-            // Items deleted successfully from cart, now update product stock
-            $update_query = "UPDATE tbl_product AS p
+
+if($result) {
+    // Items deleted successfully from cart, now update product stock
+    $update_query = "UPDATE tbl_product AS p
                              JOIN tbl_cart AS c ON p.prod_id = c.prod_id
                              SET p.pro_stock = p.pro_stock - c.qty
                              WHERE c.u_id = $useid";
             $update_result = $con->query($update_query);
             
             if($update_result) {
-                echo  '<!DOCTYPE html>
+                
+                
+            } else {
+                echo "Error updating product stock: " . $con->error;
+            }
+        } else {
+            echo "Error deleting items from cart: " . $con->error;
+        }
+    } else {
+        echo "User ID not found in session.";
+    }
+} 
+
+$sqlfetchpid = "SELECT * FROM tbl_cart WHERE u_id = '$useid';";
+$r=$con->query($sqlfetchpid)->fetch_assoc();
+$id=$r['prod_id'];
+
+$qty=$r['qty']; 
+$sqltot="select price from tbl_product where prod_id = '$id'";
+$price=$con->query($sqltot)->fetch_assoc();
+$total=$price['price']*$qty;
+$delete_query = "DELETE FROM tbl_cart WHERE u_id = $useid";
+
+$result = $con->query($delete_query);
+    
+    // Check if form fields are set and not empty
+    
+        // Assign form field values to variables
+        $fname = $_POST['fname'];
+        $lname = $_POST['lname'];
+        $coun = $_POST['coun'];
+        $stadd = $_POST['stadd'];
+        $town = $_POST['town'];
+        $state = $_POST['state'];
+        $pin = $_POST['pin'];
+        $ph = $_POST['ph'];
+        $email = $_POST['email'];
+        $onotes = $_POST['onotes'];
+
+        // Prepare and execute the SQL query to insert data into tbl_checkout
+        $sql = "INSERT INTO tbl_checkout (f_name, l_name, country, address, town, state, pin, email, note, phone,`prod_id`,`qty`,`total`)
+                VALUES ('$fname', '$lname', '$coun', '$stadd', '$town', '$state', '$pin', '$email', '$onotes', '$ph','$id','$qty','$total')";
+
+        if ($con->query($sql) === TRUE) {
+            echo  '<!DOCTYPE html>
                 <html lang="en">
                 <head>
                     <meta charset="UTF-8">
@@ -71,70 +115,30 @@ if ($con->query($query) === true) {
                     </script>
                 </body>
                 </html>';
-                
-            } else {
-                echo "Error updating product stock: " . $con->error;
-            }
-        } else {
-            echo "Error deleting items from cart: " . $con->error;
-        }
-    } else {
-        echo "User ID not found in session.";
-    }
-} else {
-    // Handle case where payment ID is not received
-    echo "Payment ID not found.";
-}
-
-
-
-
-
-
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Check if form fields are set and not empty
-    if (
-        isset($_POST['fname']) && isset($_POST['lname']) && isset($_POST['coun']) && isset($_POST['stadd']) &&
-        isset($_POST['town']) && isset($_POST['state']) && isset($_POST['pin']) && isset($_POST['ph']) &&
-        isset($_POST['email']) && isset($_POST['onotes'])
-    ) {
-        // Assign form field values to variables
-        $fname = $_POST['fname'];
-        $lname = $_POST['lname'];
-        $coun = $_POST['coun'];
-        $stadd = $_POST['stadd'];
-        $town = $_POST['town'];
-        $state = $_POST['state'];
-        $pin = $_POST['pin'];
-        $ph = $_POST['ph'];
-        $email = $_POST['email'];
-        $onotes = $_POST['onotes'];
-
-        // Prepare and execute the SQL query to insert data into tbl_checkout
-        $sql = "INSERT INTO tbl_checkout (f_name, l_name, country, address, town, state, pin, email, note, phone)
-                VALUES ('$fname', '$lname', '$coun', '$stadd', '$town', '$state', '$pin', '$email', '$onotes', '$ph')";
-
-        if ($con->query($sql) === TRUE) {
-            echo "New record created successfully";
         } else {
             echo "Error: " . $sql . "<br>" . $con->error;
         }
-    } else {
-        echo "All fields are required";
-    }
+
+
+        $query = "INSERT INTO tbl_invo (Date, prod_id, u_id, qty, cart_id, username)
+          SELECT NOW(), c.prod_id, c.u_id, c.qty, c.cart_id, '$username'
+          FROM tbl_cart c";
+
+
+if ($con->query($query) === true) {
+  
 }
+    // } 
+    //  else 
+    //  {
+    // echo "Form not submitted";
+    //  }
 
 
 
 
 
 
-
-
-
-
-
-
+// Check if the form is submitted
 
 ?>

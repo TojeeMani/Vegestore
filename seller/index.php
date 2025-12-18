@@ -319,6 +319,19 @@ $selleridSession = $_SESSION['userid'];
     } else {
         echo "<tr><td colspan='8'>No products found</td></tr>";
     }
+
+
+
+    
+        
+
+
+
+
+
+
+
+
     ?>
 </tbody>
 

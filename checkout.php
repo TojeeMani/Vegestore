@@ -8,7 +8,42 @@ if (!isset($_SESSION['username'])) {
     $username = $_SESSION['username'];
 }
 
+// if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['checkout_submit'])) {
+//     // Include your database connection code
+    
+//     // Check if form fields are set and not empty
+//     if (!empty($_POST['fname']) && !empty($_POST['lname']) && !empty($_POST['coun']) && !empty($_POST['stadd']) && !empty($_POST['town']) && !empty($_POST['state']) && !empty($_POST['pin']) && !empty($_POST['ph']) && !empty($_POST['email']) && !empty($_POST['onotes'])) {
+//         // Assign form field values to variables
+//         $fname = $_POST['fname'];
+//         $lname = $_POST['lname'];
+//         $coun = $_POST['coun'];
+//         $stadd = $_POST['stadd'];
+//         $town = $_POST['town'];
+//         $state = $_POST['state'];
+//         $pin = $_POST['pin'];
+//         $ph = $_POST['ph'];
+//         $email = $_POST['email'];
+//         $onotes = $_POST['onotes'];
+//         $prodid = $_POST['prodid'];
 
+//         // Prepare and execute the SQL query to insert data into tbl_checkout
+//         $sql = "INSERT INTO tbl_checkout (f_name, l_name, country, address, town, state, pin, email, note, phone,prod_id)
+//                 VALUES ('$fname', '$lname', '$coun', '$stadd', '$town', '$state', '$pin', '$email', '$onotes', $ph,'$prodid')";
+
+//         if ($con->query($sql) === TRUE) {
+//             echo "New record created successfully";
+            
+//         } 
+//     } else {
+//         echo "All fields are required";
+//     }
+
+//     // Close database connection
+//     $con->close();
+// }
+//  else {
+//     echo "Form not submitted";
+// }
 ?>
 <!--  -->
 
@@ -224,8 +259,8 @@ if (!isset($_SESSION['username'])) {
                 <h4>Billing Details</h4>
 
 
-                <form id="myForm" action="#" method="post">
-                    <div class="row">
+                <form id="myForm" action="success.php" method="post">
+                   <div class="row">
                         <div class="col-lg-8 col-md-6">
                             <div class="row">
                                 <div class="col-lg-6">
@@ -246,7 +281,7 @@ if (!isset($_SESSION['username'])) {
                             <div class="checkout__input">
                                 <p>Country<span>*</span></p>
                                 <select id="countryDropdown" name="coun">
-                                    <option value="India" selected>India</option>
+                                    <option value="India" selected name="coun">India</option>
                                     <!-- Options will be dynamically added here -->
                                 </select>
                             </div>
@@ -301,7 +336,7 @@ if (!isset($_SESSION['username'])) {
 
 
                         <div class="checkout__input">
-                            <p>Order notes<span>*</span></p>
+                            <p>Order notes<span></span></p>
                             <input type="text" placeholder="Notes about your order, e.g. special notes for delivery." name="onotes">
                         </div>
                     </div>
@@ -347,6 +382,7 @@ if (!isset($_SESSION['username'])) {
                             <div class="checkout__order__total">Total <span>Rs<?php echo ($total); ?></span></div>
                             <div class="checkout__input__checkbox">
 
+                            
 
 
 
@@ -354,10 +390,15 @@ if (!isset($_SESSION['username'])) {
 
                             </div>
                         </div>
+                        <!-- <button type="submit" name="checkout_submit"  class="btn btn-outline-dark btn-lg"><i class="fas fa-money-bill" name="d"></i> SAVE</button> -->
+
                         <div>
-                            <button id="rzp-button1" class="btn btn-outline-dark btn-lg"><i class="fas fa-money-bill" name="d"></i> Own Checkout</button>
+                            <button type="submit" name="checkout_submit" id="rzp-button1" class="btn btn-outline-dark btn-lg"><i class="fas fa-money-bill"></i> Own Checkout</button>
                         </div>
                 </form>
+
+                
+
 
             </div>
         </div>
@@ -476,7 +517,7 @@ if (!isset($_SESSION['username'])) {
             "key": "rzp_test_pnxuhdYdB6PL7C", // Enter the Key ID generated from the Dashboard
             "amount": "<?php echo ($total * 100); ?>",
             "currency": "INR",
-            "description": "Acme Corp",
+            "description": "Vege Store",
             "image": "https://s3.amazonaws.com/rzp-mobile/images/rzp.jpg",
             "prefill": {
                 "email": "gaurav.kumar@example.com",
@@ -521,7 +562,12 @@ if (!isset($_SESSION['username'])) {
             "handler": function(response) {
                 //console.log("Payment successful. Payment ID:", response.razorpay_payment_id);
                 // Redirect to success.php after payment is complete
-                window.location.href = 'success.php?payment_id=' + response.razorpay_payment_id;
+                document.getElementById('rzp-button1').value=true;
+                document.getElementById('myForm').submit();
+    //             var paymentId = response.razorpay_payment_id;
+    
+    // // Redirect to success.php with the payment ID as a query parameter
+    // window.location.href = "success.php?payment_id=" + paymentId;
             },
             "modal": {
                 "ondismiss": function() {
@@ -538,6 +584,11 @@ if (!isset($_SESSION['username'])) {
             rzp1.open();
             e.preventDefault();
         };
+
+
+  
+
+
     </script>
 
     <script>
@@ -630,7 +681,11 @@ if (!isset($_SESSION['username'])) {
                 event.preventDefault(); // Prevent form submission if any field validation fails
             }
         });
+
+
+    
     </script>
+    
 
     <script>
         const pinInput = document.getElementById('pin');

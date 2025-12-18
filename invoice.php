@@ -50,7 +50,13 @@ if (!isset($_SESSION['username'])) {
         }
     </style>
 </head>
-
+<script>
+        // Disable the browser back button
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            history.go(1);
+        };
+    </script>
 <body>
     <!-- Page Preloder -->
     <div id="preloder">
@@ -268,6 +274,7 @@ if (!isset($_SESSION['username'])) {
     <script src="js/mixitup.min.js"></script>
     <script src="js/owl.carousel.min.js"></script>
     <script src="js/main.js"></script>
+   
 </body>
 
 </html>
